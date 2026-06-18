@@ -1,0 +1,35 @@
+services:
+  frontend:
+    build:
+      context: ./E-commerce
+      dockerfile: Dockerfile
+      args:
+        VITE_RAZORPAY_KEY_ID: ${VITE_RAZORPAY_KEY_ID:-}
+        VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000/api}
+    image: trendhive-frontend:latest
+    container_name: trendhive-frontend-app
+    ports:
+      - "8080:80"       # Access the site at http://localhost:8080
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    image: trendhive-backend:latest
+    container_name: trendhive-backend-api
+    ports:
+      - "5000:5000"     # API endpoints at http://localhost:5000/api
+    volumes:
+      - trendhive-db-data:/app/data
+    environment:
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+    restart: unless-stopped
+
+volumes:
+  trendhive-db-data:

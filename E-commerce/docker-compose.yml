@@ -1,0 +1,10 @@
+# WARNING: This docker-compose is deprecated.
+# Please use the main docker-compose.yml at the root directory:
+# ../docker-compose.yml
+#
+# To run the full-stack setup:
+#   cd ..
+#   docker-compose up --build
+#
+# This runs both the React frontend (port 8080) and Express SQLite backend (port 5000)
+# with persistent database volumes.

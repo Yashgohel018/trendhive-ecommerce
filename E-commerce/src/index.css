@@ -1,0 +1,496 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+  }
+
+  body {
+    @apply font-sans text-dark-900 bg-white antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap
+      bg-primary-600 hover:bg-primary-700 active:bg-primary-800
+      text-white font-semibold px-6 py-3 rounded-full
+      transition-all duration-200 ease-in-out
+      shadow-md hover:shadow-lg hover:-translate-y-0.5
+      focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap
+      border-2 border-primary-600 text-primary-600
+      hover:bg-primary-600 hover:text-white
+      font-semibold px-6 py-3 rounded-full
+      transition-all duration-200 ease-in-out
+      focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap
+      bg-dark-950 hover:bg-dark-800 text-white
+      font-semibold px-6 py-3 rounded-full
+      transition-all duration-200 ease-in-out
+      shadow-md hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply text-dark-700 hover:text-primary-600 hover:bg-primary-50
+      font-medium px-4 py-2 rounded-lg
+      transition-all duration-150 ease-in-out;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-card-hover
+      transition-all duration-300 ease-in-out overflow-hidden;
+  }
+
+  /* Product card — 'group' must be added directly in JSX, not via @apply */
+  .product-card {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-card-hover
+      transition-all duration-300 ease-in-out overflow-hidden
+      cursor-pointer hover:-translate-y-1;
+  }
+
+  /* Input */
+  .input-field {
+    @apply w-full px-4 py-3 border border-dark-200 rounded-xl
+      focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent
+      text-dark-900 placeholder-dark-400
+      transition-all duration-150 ease-in-out;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-sale {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold
+      bg-red-100 text-red-700;
+  }
+
+  .badge-new {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold
+      bg-emerald-100 text-emerald-700;
+  }
+
+  /* Section headers */
+  .section-title {
+    @apply text-2xl md:text-3xl font-display font-semibold text-dark-950;
+  }
+
+  .section-subtitle {
+    @apply text-dark-500 text-sm md:text-base mt-2;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-gradient-to-r from-dark-100 via-dark-200 to-dark-100
+      bg-[length:200%_100%] animate-shimmer rounded-xl;
+  }
+
+  /* Scrollbar hidden — plain CSS only, no @apply needed */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Glass morphism */
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  /* Announcement bar marquee */
+  .marquee-wrapper {
+    @apply overflow-hidden whitespace-nowrap;
+  }
+
+  .marquee-content {
+    @apply inline-block animate-marquee;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-dark-950 via-dark-800 to-dark-600 bg-clip-text text-transparent;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK MODE OVERRIDES
+   Applied when <html class="dark"> is set by ThemeContext
+═══════════════════════════════════════════════════════════════════════════ */
+
+/*
+  Theme transition strategy:
+  We apply a smooth colour/border transition ONLY while the theme is actively
+  switching (html.is-transitioning class). This avoids polluting hover
+  animations or Tailwind's own transition utilities. ThemeContext adds and
+  removes the class around the toggle.
+*/
+html.is-transitioning *,
+html.is-transitioning *::before,
+html.is-transitioning *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.25s ease,
+    box-shadow 0.3s ease !important;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* ── Page & Body ── */
+html.dark body { background-color: #0f0f11; color: #e8e8ec; }
+
+/* ══════════════════════════════════════════
+   BACKGROUNDS
+══════════════════════════════════════════ */
+html.dark .bg-white                         { background-color: #1a1b1e !important; }
+html.dark .bg-white\/95                     { background-color: #1a1b1ef2 !important; }
+html.dark .bg-white\/90                     { background-color: #1a1b1ee6 !important; }
+html.dark .bg-white\/10                     { background-color: rgba(255,255,255,0.08) !important; }
+html.dark .bg-white\/5                      { background-color: rgba(255,255,255,0.04) !important; }
+
+html.dark .bg-dark-50                       { background-color: #16171a !important; }
+html.dark .bg-dark-50\/30                   { background-color: #13141618 !important; }
+html.dark .bg-dark-50\/50                   { background-color: #16171a80 !important; }
+html.dark .bg-dark-50\/60                   { background-color: #16171a99 !important; }
+html.dark .bg-dark-100                      { background-color: #1e1f23 !important; }
+html.dark .bg-dark-100\/50                  { background-color: #1e1f2380 !important; }
+html.dark .bg-dark-200                      { background-color: #28292e !important; }
+
+/* primary-50 — used for highlighted nav links & hover states */
+html.dark .bg-primary-50                    { background-color: #262626 !important; }
+
+/* Announcement bar & other dark-surface elements */
+html.dark .bg-dark-950                      { background-color: #0d0d10 !important; }
+
+/* ══════════════════════════════════════════
+   HOVER BACKGROUNDS
+══════════════════════════════════════════ */
+html.dark .hover\:bg-white:hover            { background-color: #222326 !important; }
+html.dark .hover\:bg-dark-50:hover          { background-color: #1e1f23 !important; }
+html.dark .hover\:bg-dark-100:hover         { background-color: #28292e !important; }
+html.dark .hover\:bg-primary-50:hover       { background-color: #262626 !important; }
+html.dark .hover\:bg-dark-800:hover         { background-color: #d4d4d8 !important; }
+html.dark .hover\:bg-red-50:hover           { background-color: #2d1014 !important; }
+html.dark .hover\:bg-white\/10:hover        { background-color: rgba(255,255,255,0.1) !important; }
+html.dark .hover\:bg-white\/20:hover        { background-color: rgba(255,255,255,0.2) !important; }
+
+/* Mobile drawer quick-action pills */
+html.dark .bg-dark-50.text-dark-700         { background-color: #28292e !important; color: #b8b8c0 !important; }
+html.dark .hover\:bg-dark-100:hover         { background-color: #33343a !important; }
+
+/* ══════════════════════════════════════════
+   TEXT
+══════════════════════════════════════════ */
+html.dark .text-dark-950                    { color: #f4f4f6 !important; }
+html.dark .text-dark-900                    { color: #e8e8ec !important; }
+html.dark .text-dark-800                    { color: #d0d0d6 !important; }
+html.dark .text-dark-700                    { color: #b8b8c0 !important; }
+html.dark .text-dark-600                    { color: #a0a0a8 !important; }
+html.dark .text-dark-500                    { color: #888890 !important; }
+html.dark .text-dark-400                    { color: #70707a !important; }
+html.dark .text-dark-300                    { color: #585862 !important; }
+
+html.dark .hover\:text-dark-950:hover       { color: #f4f4f6 !important; }
+html.dark .hover\:text-dark-700:hover       { color: #b8b8c0 !important; }
+html.dark .hover\:text-white:hover          { color: #ffffff !important; }
+
+/* ══════════════════════════════════════════
+   BORDERS
+══════════════════════════════════════════ */
+html.dark .border-dark-50                   { border-color: #1e1f23 !important; }
+/* ══════════════════════════════════════════
+   CATEGORY CARDS — pastel bg overrides
+   These use dynamic Tailwind classes from mockData so we override each
+══════════════════════════════════════════ */
+html.dark .bg-blue-50    { background-color: #1a2535 !important; }
+html.dark .bg-pink-50    { background-color: #1f1f1f !important; }
+html.dark .bg-yellow-50  { background-color: #2a2010 !important; }
+html.dark .bg-green-50   { background-color: #0f2318 !important; }
+html.dark .bg-purple-50  { background-color: #1e1530 !important; }
+html.dark .bg-orange-50  { background-color: #2a1808 !important; }
+html.dark .bg-red-50     { background-color: #2d1014 !important; }
+html.dark .bg-amber-50   { background-color: #261c08 !important; }
+html.dark .border-blue-100   { border-color: #1e3050 !important; }
+html.dark .border-pink-100   { border-color: #2a2a2a !important; }
+html.dark .border-yellow-100 { border-color: #332615 !important; }
+html.dark .border-green-100  { border-color: #122a1e !important; }
+html.dark .border-purple-100 { border-color: #281a40 !important; }
+html.dark .border-orange-100 { border-color: #331e0a !important; }
+html.dark .border-red-100    { border-color: #3b1518 !important; }
+html.dark .border-amber-100  { border-color: #2e2210 !important; }
+
+/* ══════════════════════════════════════════
+   SECTION BACKGROUNDS — components with hardcoded light backgrounds
+══════════════════════════════════════════ */
+
+/* CategoryRow section */
+html.dark section.py-14.bg-white         { background-color: #0f0f11 !important; }
+
+/* Home.jsx product section wrappers */
+html.dark div.bg-white:has(.product-card) { background-color: #0f0f11 !important; }
+
+/* DealsBanner gradient section */
+html.dark section.py-14.bg-gradient-to-b  { background-color: #0f0f11 !important;
+                                            background-image: none !important; }
+
+/* Testimonials gradient section */
+html.dark section.py-16.bg-gradient-to-br { background-color: #13131a !important;
+                                            background-image: none !important; }
+
+/* Testimonial cards */
+html.dark .rounded-3xl.bg-white           { background-color: #1e1f23 !important; }
+html.dark [class*="bg-white\/60"]          { background-color: rgba(30,31,35,0.6) !important; }
+html.dark [class*="ring-primary-200"]      { --tw-ring-color: #404040 !important; }
+
+/* ══════════════════════════════════════════
+   MISC UTILITIES
+══════════════════════════════════════════ */
+/* Red-50 used for sign-out hover */
+html.dark .hover\:bg-red-50:hover          { background-color: #2d1014 !important; }
+
+/* Dividers inside menus / modals */
+html.dark .border-t.border-dark-100        { border-color: #2a2b30 !important; }
+html.dark .border-b.border-dark-100        { border-color: #2a2b30 !important; }
+html.dark .border-t.border-primary-100     { border-color: #2a2b30 !important; }
+
+/* Save badge in QuickViewModal & Product Detail */
+html.dark .bg-red-50.border-red-100        { background-color: #2d1014 !important; border-color: #3b1528 !important; }
+html.dark .text-red-600                    { color: #f87171 !important; }
+html.dark .hover\:text-primary-700:hover   { color: #ffffff !important; }
+html.dark .border-dark-100                  { border-color: #2a2b30 !important; }
+html.dark .border-dark-100\/50              { border-color: #2a2b3080 !important; }
+html.dark .border-dark-200                  { border-color: #38393e !important; }
+html.dark .border-dark-300                  { border-color: #48494e !important; }
+html.dark .border-dark-950                  { border-color: #e8e8ec !important; }
+html.dark .hover\:border-dark-400:hover     { border-color: #58595f !important; }
+html.dark .hover\:border-primary-400:hover  { border-color: #ffffff !important; }
+html.dark .focus\:border-primary-500:focus  { border-color: #ffffff !important; }
+html.dark .border-white\/10                 { border-color: rgba(255,255,255,0.08) !important; }
+html.dark .border-white\/20                 { border-color: rgba(255,255,255,0.12) !important; }
+
+/* Mobile register button */
+html.dark .border-dark-300.text-dark-700    { border-color: #48494e !important; color: #b8b8c0 !important; }
+
+/* ══════════════════════════════════════════
+   INPUTS, TEXTAREAS & SELECTS
+══════════════════════════════════════════ */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+html.dark textarea,
+html.dark select {
+  background-color: #1e1f23 !important;
+  border-color: #2a2b30 !important;
+  color: #e8e8ec !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #70707a !important; }
+
+/* Search overlay input (hardcoded bg-white in JSX) */
+html.dark input.bg-white,
+html.dark .fixed input[type="text"]         { background-color: #1e1f23 !important; color: #e8e8ec !important; }
+
+/* ══════════════════════════════════════════
+   CARDS & PRODUCT CARDS
+══════════════════════════════════════════ */
+html.dark .card                             { background-color: #1a1b1e; }
+html.dark .product-card                     { background-color: #1a1b1e; }
+
+/* ══════════════════════════════════════════
+   SHADOWS
+══════════════════════════════════════════ */
+html.dark .shadow-sm                        { box-shadow: 0 1px 2px rgba(0,0,0,0.5) !important; }
+html.dark .shadow-md                        { box-shadow: 0 4px 6px rgba(0,0,0,0.6) !important; }
+html.dark .shadow-xl                        { box-shadow: 0 20px 25px rgba(0,0,0,0.7) !important; }
+html.dark .shadow-2xl                       { box-shadow: 0 25px 50px rgba(0,0,0,0.8) !important; }
+
+/* ══════════════════════════════════════════
+   LAYOUT — HEADER & FOOTER
+══════════════════════════════════════════ */
+html.dark header                            { background-color: #1a1b1eed !important; border-color: #2a2b30 !important; }
+html.dark footer                            { background-color: #0a0a0c !important; }
+
+/* ══════════════════════════════════════════
+   HEADER — USER MENU DROPDOWN
+══════════════════════════════════════════ */
+html.dark .absolute.rounded-2xl.bg-white    { background-color: #1e1f23 !important; border-color: #2a2b30 !important; }
+
+/* ══════════════════════════════════════════
+   HEADER — MOBILE NAV DRAWER
+══════════════════════════════════════════ */
+html.dark .lg\:hidden.bg-white              { background-color: #1a1b1e !important; }
+
+/* ══════════════════════════════════════════
+   QUICK VIEW MODAL
+══════════════════════════════════════════ */
+html.dark .rounded-3xl.bg-white,
+html.dark .rounded-2xl.bg-white            { background-color: #1e1f23 !important; }
+
+/* Image pane background */
+html.dark .relative.bg-dark-50             { background-color: #16171a !important; }
+
+/* Close button */
+html.dark .bg-dark-100.rounded-full        { background-color: #28292e !important; }
+html.dark .hover\:bg-dark-200:hover        { background-color: #38393e !important; }
+
+/* Quantity stepper */
+html.dark .inline-flex.border.rounded-xl.bg-white { background-color: #28292e !important; }
+
+/* Size buttons (unselected) */
+html.dark .bg-white.border-dark-200.text-dark-700 { background-color: #28292e !important; }
+
+/* ══════════════════════════════════════════
+   BADGES
+══════════════════════════════════════════ */
+html.dark .badge-sale                       { background-color: #7f1d1d !important; color: #fca5a5 !important; }
+html.dark .badge-new                        { background-color: #064e3b !important; color: #6ee7b7 !important; }
+
+/* ══════════════════════════════════════════
+   SKELETON LOADER
+══════════════════════════════════════════ */
+html.dark .skeleton {
+  background: linear-gradient(90deg, #1e1f23 25%, #28292d 50%, #1e1f23 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+/* ══════════════════════════════════════════
+   PRODUCT CARD HOVER - TOUCH-SAFE (NON-MOBILE ONLY)
+══════════════════════════════════════════ */
+.product-card-image {
+  @apply w-full h-full object-cover transition-transform duration-500 ease-in-out;
+}
+
+.product-card-overlay {
+  @apply absolute inset-0 bg-dark-950/0 transition-colors duration-300;
+}
+
+.product-card-title {
+  @apply text-sm font-semibold text-dark-900 line-clamp-2 leading-snug transition-colors;
+}
+
+.hover-actions {
+  @apply transition-all duration-300 translate-y-3 opacity-0 pointer-events-none;
+}
+
+@media (min-width: 1024px) {
+  .group:hover .product-card-image {
+    @apply scale-105;
+  }
+  .group:hover .product-card-overlay {
+    background-color: rgba(9, 9, 11, 0.1);
+  }
+  .group:hover .product-card-title {
+    @apply text-primary-700;
+  }
+  .group:hover .hover-actions {
+    @apply translate-y-0 opacity-100 pointer-events-auto;
+  }
+}
+
+.product-image-container {
+  container-type: inline-size;
+}
+
+@container (max-width: 230px) {
+  .hover-action-text {
+    display: none !important;
+  }
+  .hover-actions {
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+  .hover-actions button {
+    flex: none !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    border-radius: 9999px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+}
+
+/* ══════════════════════════════════════════
+   CUSTOM ANIMATIONS & SCROLLBAR HIDE
+   ══════════════════════════════════════════ */
+@keyframes slideLeft {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-left {
+  animation: slideLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Storefront Refactoring CSS classes */
+.not-found-gradient-text {
+  background: linear-gradient(135deg, #111111 0%, #444444 50%, #000000 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sustainability-hero-bg {
+  background-image: url(https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400&q=60);
+  background-size: cover;
+  background-position: center;
+}
+
+.giftcards-hero-bg {
+  background-image: url(https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=1400&q=60);
+  background-size: cover;
+  background-position: center;
+}
+
+.careers-hero-bg {
+  background-image: url(https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=60);
+  background-size: cover;
+  background-position: center;
+}
+
+.aboutus-hero-bg {
+  background-image: url(https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=60);
+  background-size: cover;
+  background-position: center;
+}
